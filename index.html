@@ -5,99 +5,65 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>حكاية إيمان — العدد الأول</title>
 <style>
-  :root{--gold:#d9a441;--gold-lt:#f3d79a;--ink:#5b3a22;--k:1;--charDur:5s;--lineDur:.55s;--popDur:.55s}
+  :root{--gold:#d9a441;--ink:#7a2b2f;--k:1}
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;height:100%;background:#efe6d6;overflow:hidden;
     font-family:"SF Arabic","Geeza Pro","Noto Naskh Arabic",system-ui,-apple-system,sans-serif}
   #app{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
 
-  /* ===== الهيدر ===== */
-  #topbar{flex:none;width:100%;max-width:1100px;display:flex;align-items:center;justify-content:space-between;
-    padding:8px 14px 0;height:84px}
+  #topbar{flex:none;width:100%;max-width:1100px;display:flex;align-items:center;justify-content:space-between;padding:8px 14px 0;height:84px}
   #logoWrap{position:relative;height:64px;display:flex;align-items:center}
-  #logo{height:100%;width:auto;min-width:120px;display:block;transform-origin:50% 60%;
-    filter:drop-shadow(0 6px 14px rgba(150,100,30,.22))}
+  #logo{height:100%;width:auto;min-width:120px;display:block;filter:drop-shadow(0 6px 14px rgba(150,100,30,.22))}
   #logoWrap.sheen::after{content:"";position:absolute;inset:-20% -30%;pointer-events:none;
     background:linear-gradient(105deg,rgba(255,255,255,0) 42%,rgba(255,255,255,.85) 50%,rgba(255,255,255,0) 58%);
     animation:logoSheen 4.5s ease-in-out infinite;mix-blend-mode:screen}
   @keyframes logoSheen{0%,60%{opacity:0;transform:translateX(50%)}75%{opacity:1}100%{opacity:0;transform:translateX(-50%)}}
-  #epPill{font:700 15px/1 inherit;color:#8a2338;background:rgba(255,255,255,.8);padding:9px 16px;border-radius:999px;
+  #epPill{font-weight:700;font-size:15px;color:#8a2338;background:rgba(255,255,255,.8);padding:9px 16px;border-radius:999px;
     box-shadow:0 4px 12px rgba(120,90,40,.15)}
 
-  /* ===== الستيدج ===== */
   #wrap{flex:none;position:relative;width:1000px;height:1042px}
   #stage{position:absolute;left:0;top:0;width:1000px;height:1042px;transform:scale(var(--k));transform-origin:top left;
     border-radius:22px;overflow:hidden;box-shadow:0 20px 60px rgba(90,60,20,.26);background:#f7fbff}
-  .ly{position:absolute;display:block;user-select:none;-webkit-user-drag:none}
-  #base{left:0;top:0;width:100%;height:100%;z-index:10}
-  #cardClip{position:absolute;z-index:15;overflow:hidden;border-radius:14px}
-  #cardZoom{position:absolute;inset:0;transform-origin:50% 50%;will-change:transform}
-  #cardZoom img{position:absolute;left:0;top:0;width:100%;height:100%}
-  #halo{position:absolute;inset:-8%;pointer-events:none;mix-blend-mode:screen;will-change:opacity;
-    background:radial-gradient(closest-side at 50% 46%,var(--haloCol) 0%,rgba(255,214,140,0) 68%)}
-  #reflect{position:absolute;top:-40%;left:-60%;width:60%;height:180%;pointer-events:none;
-    background:linear-gradient(100deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.85) 50%,rgba(255,255,255,0) 100%);
-    transform:rotate(12deg);mix-blend-mode:soft-light;will-change:transform,opacity}
-  #rays{position:absolute;left:50%;top:42%;width:1200px;height:1200px;margin:-600px 0 0 -600px;z-index:16;
-    pointer-events:none;mix-blend-mode:screen;will-change:transform}
-  #titleImg{opacity:0;transform:translateY(-12px);z-index:20}
-  #titleImg.in{opacity:1;transform:none;transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.3,1)}
-  #sheen{position:absolute;pointer-events:none;z-index:21;opacity:0;
-    -webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
-  #sheen.run{animation:sheen 2.2s ease-in-out 1}
-  #sheen::after{content:"";position:absolute;inset:-20% -40%;
-    background:linear-gradient(105deg,rgba(255,255,255,0) 38%,rgba(255,255,255,.95) 50%,rgba(255,255,255,0) 62%)}
-  @keyframes sheen{0%{opacity:0;transform:translateX(60%)}30%{opacity:1}100%{opacity:0;transform:translateX(-60%)}}
-  .lineBox{position:absolute;z-index:20}
-  .lineBox img{position:absolute;opacity:0;will-change:transform,opacity}
-  .lineBox.on img{opacity:1}
-  #bubble{opacity:0;transform:scale(.84);transform-origin:78% 60%;z-index:20}
-  #bubble.in{opacity:1;transform:scale(1);transition:opacity .26s ease,transform var(--popDur) cubic-bezier(.2,1.5,.4,1)}
-  #charBox{position:absolute;z-index:25;will-change:transform}
-  #charInner{width:100%;height:100%;will-change:transform}
-  #charInner video,#charInner img{width:100%;height:100%;object-fit:contain;display:block}
-  .spark{position:absolute;pointer-events:none;z-index:22;will-change:transform,opacity;
-    filter:drop-shadow(0 0 4px rgba(255,205,110,.9))}
-  .spark svg{display:block;width:100%;height:100%}
-  #fx{position:absolute;inset:0;z-index:14;pointer-events:none;overflow:hidden}
+  #base{position:absolute;inset:0;width:100%;height:100%;z-index:5}
+  .chr{position:absolute;inset:0;width:100%;height:100%;z-index:8;will-change:transform;
+    transform-origin:50% 92%;transition:filter .35s,opacity .35s}
+  .chr.dim{filter:saturate(.82) brightness(.97);opacity:.88}
+
+  .bub{position:absolute;z-index:20;background:#fdf7e9;border:3px solid #e2b558;border-radius:18px;
+    display:flex;align-items:center;justify-content:center;text-align:center;padding:14px 16px;
+    color:var(--ink);font-weight:700;line-height:1.34;direction:rtl;
+    opacity:.52;transform:scale(.965);transition:opacity .32s,transform .32s,box-shadow .32s;will-change:transform}
+  .bub.on{opacity:1;transform:scale(1.035);box-shadow:0 12px 34px rgba(150,110,40,.3)}
+  .bub .nm{position:absolute;top:-15px;right:14px;font-size:17px;font-weight:700;color:#fff;
+    padding:5px 14px;border-radius:999px;box-shadow:0 3px 8px rgba(120,80,30,.25);white-space:nowrap}
+  .bub .tx{display:block}
+  .bub .w{display:inline-block;margin:0 .08em}
+
   #vignette{position:absolute;inset:0;z-index:23;pointer-events:none;
-    background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 55%,rgba(90,60,20,.16) 100%)}
-  #wipe{position:absolute;inset:0;z-index:45;pointer-events:none;opacity:0}
+    background:radial-gradient(120% 90% at 50% 42%,rgba(255,255,255,0) 58%,rgba(120,80,20,.14) 100%)}
+  #wipe{position:absolute;inset:0;z-index:45;pointer-events:none;opacity:0;background:#fff6e0}
+  #toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%) translateY(20px);z-index:99;opacity:0;
+    background:#3c2a1a;color:#fff;font-size:14px;padding:10px 18px;border-radius:999px;transition:.28s;pointer-events:none}
+  #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
-  /* المقدمة */
-  #bumper{position:absolute;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;
-    background:radial-gradient(circle at 50% 42%,#fffdf6 0%,#f7ecd4 62%,#efdfc0 100%);transition:opacity .6s ease}
-  #bumper.hide{opacity:0;pointer-events:none}
-  #bGlow{position:absolute;width:760px;height:760px;border-radius:50%;pointer-events:none;opacity:0;
-    background:radial-gradient(closest-side,rgba(255,214,140,.55),rgba(255,214,140,0) 70%)}
-  #bumper.go #bGlow{animation:bGlow 4.2s ease-in-out .1s forwards}
-  @keyframes bGlow{0%{opacity:0;transform:scale(.7)}45%{opacity:1;transform:scale(1)}100%{opacity:.35;transform:scale(1.05)}}
-  #bLogo{width:520px;opacity:0;transform:scale(.86)}
-  #bumper.go #bLogo{animation:bLogo 1.4s cubic-bezier(.2,.9,.25,1) .15s forwards}
-  @keyframes bLogo{0%{opacity:0;transform:scale(.86)}60%{opacity:1;transform:scale(1.04)}100%{opacity:1;transform:scale(1)}}
-
-  /* ===== شريط التحكم ===== */
-  #bar{flex:none;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;padding:6px 10px;width:100%;max-width:1100px}
-  .btn{border:0;cursor:pointer;border-radius:999px;font:700 17px/1 inherit;color:#5b3a22;
-    background:rgba(255,255,255,.85);box-shadow:0 6px 16px rgba(120,90,40,.18);padding:11px 16px}
-  #playBtn{background:linear-gradient(180deg,#ffe6a8,#f0bd57);display:flex;align-items:center;gap:9px;padding:12px 22px;
-    box-shadow:0 8px 20px rgba(180,120,30,.32),inset 0 -3px 0 rgba(150,100,20,.22)}
-  #playBtn .tri{width:0;height:0;border-right:14px solid #6a4526;border-top:9px solid transparent;border-bottom:9px solid transparent}
-  #playBtn .pau{width:12px;height:16px;border-right:4px solid #6a4526;border-left:4px solid #6a4526}
-  #dots{display:flex;gap:7px;align-items:center}
-  .dot{width:12px;height:12px;border-radius:50%;background:#e0d0b2;border:0;cursor:pointer;padding:0}
-  .dot.now{background:linear-gradient(180deg,#ffe6a8,#f0bd57);box-shadow:0 0 0 2px #d9a441 inset;transform:scale(1.25)}
-  #episodes{display:flex;gap:6px;align-items:center;padding:5px 8px;border-radius:999px;background:rgba(255,255,255,.75)}
-  .ep{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:700 14px/1 inherit;
-    color:#8a6a44;background:#f3e8d3;border:1.5px solid #e3d2b4;position:relative}
+  #bar{flex:none;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;padding:6px 10px;max-width:1100px}
+  .btn{border:0;border-radius:999px;background:#fff;color:#5b3a22;font-family:inherit;font-weight:700;font-size:14px;
+    padding:10px 16px;box-shadow:0 4px 12px rgba(120,90,40,.18);cursor:pointer}
+  #playBtn{background:linear-gradient(180deg,#ffe6a8,#f0bd57);color:#5b3a22;display:flex;align-items:center;gap:7px;padding:11px 18px;font-size:16px}
+  .tri{width:0;height:0;border-top:7px solid transparent;border-bottom:7px solid transparent;border-right:11px solid #7a4a12}
+  .pau{width:11px;height:14px;border-right:4px solid #7a4a12;border-left:4px solid #7a4a12}
+  #dots{display:flex;gap:6px;align-items:center}
+  .dot{width:11px;height:11px;border-radius:50%;background:#e6d6b8;border:0;padding:0;cursor:pointer}
+  .dot.now{background:#c98a2a;transform:scale(1.15)}
+  #episodes{display:flex;gap:5px}
+  .ep{width:32px;height:32px;border-radius:9px;display:flex;align-items:center;justify-content:center;
+    font-size:13px;font-weight:700;color:#8a6a44;background:#f3e8d3;border:1.5px solid #e3d2b4}
   .ep.now{background:linear-gradient(180deg,#ffe6a8,#f0bd57);color:#5b3a22;border-color:#d9a441}
-  .ep.soon{opacity:.55;font-size:9px}
+  .ep.soon{opacity:.55;font-size:10px}
   #motionBtn.off{background:#efe3cc;color:#8a6a44}
-  html.nomotion #stage *{animation-play-state:paused!important}
   @media (max-width:560px){
     #topbar{height:70px;padding:6px 10px 0}
     #logoWrap{height:64px}
-    #logo{height:100%;width:auto;min-width:122px}
     #epPill{font-size:11px;padding:6px 10px}
     #bar{gap:6px;padding:4px 6px}
     .btn{padding:9px 11px;font-size:13px}
@@ -108,6 +74,8 @@
 </style>
 </head>
 <body>
+<div id="toast"></div>
+<audio id="bgm" loop preload="auto" src="assets/music/loop.m4a"></audio>
 <div id="app">
   <div id="topbar">
     <div id="logoWrap" class="sheen"><img id="logo" src="assets/logo.png" alt="حكاية إيمان"></div>
@@ -115,21 +83,12 @@
   </div>
 
   <div id="wrap"><div id="stage">
-    <img class="ly" id="base" src="" alt="">
-    <div id="cardClip"><div id="cardZoom"><img id="cardImg" src="" alt=""></div><div id="halo"></div><div id="reflect"></div></div>
-    <div id="rays"></div>
-    <div id="fx"></div>
-    <img class="ly" id="titleImg" src="" alt="">
-    <div id="sheen"></div>
-    <div id="lines"></div>
-    <img class="ly" id="bubble" src="" alt="">
-    <div id="charBox"><div id="charInner">
-      <video id="charVid" autoplay muted loop playsinline preload="auto" poster="assets/char.png">
-        <source src="assets/character.webm" type="video/webm"></video>
-    </div></div>
+    <img id="base" src="" alt="">
+    <img class="chr" data-who="g" src="" alt="">
+    <img class="chr" data-who="b" src="" alt="">
+    <img class="chr" data-who="d" src="" alt="">
     <div id="vignette"></div>
     <div id="wipe"></div>
-    <div id="bumper"><div id="bGlow"></div><img id="bLogo" src="assets/logo.png" alt="حكاية إيمان"></div>
   </div></div>
 
   <div id="bar">
@@ -139,17 +98,21 @@
     <div id="dots"></div>
     <div id="episodes"></div>
     <button class="btn" id="motionBtn">الحركة</button>
+    <button class="btn" id="shareIssue">شارك العدد</button>
+    <button class="btn" id="sharePage">شارك الصفحة</button>
   </div>
 </div>
 
-<script src="effects.js"></script>
-<script src="pages.js"></script>
+<script src="pages2.js"></script>
 <script>
 (function(){
-  var E=window.HIKAYA_EFFECTS||{}, G=E.global||{}, I=(G.intensity==null?1:G.intensity), SP=(G.speed==null?1:G.speed);
-  var PAGES=window.HIKAYA_PAGES||[], stage=document.getElementById('stage'), root=document.documentElement;
-  var $=function(id){return document.getElementById(id)};
-  var cur=0, playing=false, raf=null, t0=0, started=false, motionOn=(G.motionOn!==false);
+  var PAGES=window.HIKAYA_PAGES2||[], $=function(id){return document.getElementById(id)};
+  var stage=$('stage'), root=document.documentElement;
+  var CAST={g:{name:'مارينا',color:'#c9638f'},b:{name:'كيرلس',color:'#3f74c0'},d:{name:'الشماس بيشوي',color:'#a97b3a'}};
+  var cur=0, playing=false, started=false, motionOn=true, lineIdx=-1, gapTimer=null, musicOn=true;
+  var audio=new Audio(); audio.preload='auto';
+  var bgm=$('bgm'), MV={speech:0.10,gap:0.26}, mv={f:0,t:0,t0:0,d:0,raf:null};
+  var anims={};
 
   function fit(){
     var pad=window.innerWidth<560?8:20;
@@ -158,209 +121,192 @@
     stage.style.setProperty('--k',k);
     $('wrap').style.width=(1000*k)+'px'; $('wrap').style.height=(1042*k)+'px';
   }
-  addEventListener('resize',fit); addEventListener('orientationchange',fit);
+  window.addEventListener('resize',fit);
 
-  /* ---------- إعدادات ---------- */
-  var C=E.card||{}, HA=E.halo||{}, RF=E.reflect||{}, CH=E.character||{}, MG=E.motionGraphics||{}, SK=E.sparkles||{}, K=E.kinetic||{}, BU=E.bubble||{}, CR=E.charReact||{};
-  $('rays').style.background='repeating-conic-gradient(from 0deg,'+(MG.rays&&MG.rays.color1||'#ffd98a')+' 0deg 4deg,'+(MG.rays&&MG.rays.color2||'rgba(255,217,138,0)')+' 4deg 14deg)';
-  $('rays').style.opacity=((MG.rays&&MG.rays.opacity)||0.10)*I;
-  $('rays').animate([{transform:'rotate(0deg)'},{transform:'rotate(360deg)'}],
-    {duration:((MG.rays&&MG.rays.duration)||70)/SP*1000,iterations:Infinity,easing:'linear'});
-  $('vignette').style.opacity=0.9*I;
+  function mvStep(){
+    var k=mv.d?Math.min(1,(performance.now()-mv.t0)/mv.d):1;
+    if(bgm) bgm.volume=Math.max(0,Math.min(1,mv.f+(mv.t-mv.f)*k));
+    if(k<1) mv.raf=requestAnimationFrame(mvStep); else mv.raf=null;
+  }
+  function setMusic(v,ms){
+    if(!bgm) return;
+    mv.f=bgm.volume; mv.t=Math.max(0,Math.min(1,v)); mv.t0=performance.now(); mv.d=(ms==null?420:ms);
+    if(!mv.raf) mv.raf=requestAnimationFrame(mvStep);
+  }
+  function musicStart(){ if(!bgm) return; bgm.volume=0; var p=bgm.play(); if(p&&p.catch)p.catch(function(){}); setMusic(MV.speech); }
+  function musicStop(){ if(bgm) bgm.pause(); }
 
-  var star='<svg viewBox="0 0 24 24"><path d="M12 0c.7 6.2 5.1 10.6 12 12-6.9 1.4-11.3 5.8-12 12-.7-6.2-5.1-10.6-12-12C6.9 10.6 11.3 6.2 12 0z" fill="#ffd36e"/></svg>';
-  var PAL=(MG.palette||['#8a2338','#d9a441','#7fc4e8','#f3d79a']);
-
-  function buildFX(){
-    var fx=$('fx'); fx.innerHTML='';
-    var n=(SK.count||10);
-    for(var i=0;i<n;i++){
-      var el=document.createElement('div'); el.className='spark';
-      var s=(SK.sizeMin||9)+Math.random()*((SK.sizeMax||20)-(SK.sizeMin||9));
-      el.style.width=s+'px'; el.style.height=s+'px';
-      el.style.left=(8+Math.random()*84)+'%'; el.style.top=(8+Math.random()*84)+'%';
-      el.innerHTML=star; fx.appendChild(el);
-      var d=((SK.durationMin||5)+Math.random()*((SK.durationMax||11)-(SK.durationMin||5)))/SP;
-      el.animate([{opacity:0,transform:'translate(0,0) scale(.6) rotate(0)'},
-        {opacity:(SK.opacity==null?.85:SK.opacity)*I,offset:.35,transform:'translate(0,-12px) scale(1) rotate(45deg)'},
-        {opacity:0,transform:'translate(0,-26px) scale(.7) rotate(90deg)'}],
-        {duration:d*1000,delay:Math.random()*d*1000,iterations:Infinity,easing:'ease-in-out'});
-    }
-    if(MG.shapes&&MG.shapes.on!==false){
-      var sh=MG.shapes, m=(sh.count||8);
-      for(var j=0;j<m;j++){
-        var d2=document.createElement('div'); d2.className='shape';
-        var sz=(sh.sizeMin||14)+Math.random()*((sh.sizeMax||58)-(sh.sizeMin||14));
-        d2.style.cssText='position:absolute;width:'+sz+'px;height:'+sz+'px;pointer-events:none;opacity:0;';
-        d2.style.left=(2+Math.random()*96)+'%'; d2.style.top=(6+Math.random()*88)+'%';
-        var col=PAL[j%PAL.length], kind=j%3;
-        d2.innerHTML=kind===0?'<i style="display:block;width:100%;height:100%;border:3px solid '+col+';border-radius:50%"></i>'
-          :kind===1?'<i style="display:block;width:100%;height:100%;border:3px solid '+col+';border-radius:6px;transform:rotate(18deg)"></i>'
-          :'<i style="display:block;width:100%;height:100%;background:'+col+';border-radius:50%;opacity:.6"></i>';
-        fx.appendChild(d2);
-        var dd=((sh.durationMin||9)+Math.random()*((sh.durationMax||20)-(sh.durationMin||9)))/SP;
-        d2.animate([{opacity:0,transform:'translate(0,24px) scale(.6) rotate(0)'},
-          {opacity:.32*I,offset:.35,transform:'translate(8px,-8px) scale(1) rotate(35deg)'},
-          {opacity:0,transform:'translate(-12px,-36px) scale(.8) rotate(70deg)'}],
-          {duration:dd*1000,delay:Math.random()*dd*1000,iterations:Infinity,easing:'ease-in-out'});
+  /* ---------- بناء الصفحة ---------- */
+  function buildBubbles(p){
+    stage.querySelectorAll('.bub').forEach(function(b){b.remove()});
+    p.bubbles.forEach(function(b,i){
+      var d=document.createElement('div'); d.className='bub'; d.dataset.i=i;
+      var bx=b.box;
+      d.style.left=(bx[0]*100)+'%'; d.style.top=(bx[1]*100)+'%';
+      d.style.width=((bx[2]-bx[0])*100)+'%'; d.style.height=((bx[3]-bx[1])*100)+'%';
+      var bw=(bx[2]-bx[0])*1000, bh=(bx[3]-bx[1])*1042;
+      var fs=23;
+      while(fs>14){
+        var perLine=Math.max(6,Math.floor(bw/(fs*0.52)));
+        var nlines=Math.ceil(b.text.length/perLine);
+        if(nlines*fs*1.34<=bh-24) break;
+        fs-=1;
       }
-    }
-  }
-
-  /* ---------- الشريط ---------- */
-  var EP=E.episodes||{total:6,current:1}, ar=['١','٢','٣','٤','٥','٦','٧','٨','٩'];
-  (function(){var e=$('episodes');for(var i=1;i<=EP.total;i++){var d=document.createElement('div');
-    d.className='ep'+(i===EP.current?' now':(i>EP.current?' soon':''));d.textContent=i>EP.current?'قريب':ar[i-1];e.appendChild(d);}})();
-  (function(){var d=$('dots');PAGES.forEach(function(p,i){var b=document.createElement('button');b.className='dot'+(i===0?' now':'');
-    b.setAttribute('aria-label','صفحة '+(i+1));b.onclick=function(){go(i,playing)};d.appendChild(b);});})();
-
-  /* ---------- تحميل صفحة ---------- */
-  var audio=new Audio(); audio.preload='auto';
-  var lineBoxes=[], marks=[], bubbleAt=0;
-
-  function applyCard(p){
-    var card=$('cardClip'), b=p.box.card;
-    card.style.left=(b[0]*100)+'%'; card.style.top=(b[1]*100)+'%';
-    card.style.width=((b[2]-b[0])*100)+'%'; card.style.height=((b[3]-b[1])*100)+'%';
-    var ch=p.box.char;
-    $('charBox').style.left=(ch[0]*100)+'%'; $('charBox').style.top=(ch[1]*100)+'%';
-    $('charBox').style.width=((ch[2]-ch[0])*100)+'%'; $('charBox').style.height=((ch[3]-ch[1])*100)+'%';
-    var tb=p.box.title;
-    $('titleImg').style.cssText='position:absolute;left:'+(tb[0]*100)+'%;top:'+(tb[1]*100)+'%;width:'+((tb[2]-tb[0])*100)+'%;height:'+((tb[3]-tb[1])*100)+'%';
-    $('sheen').style.cssText='position:absolute;left:'+(tb[0]*100)+'%;top:'+(tb[1]*100)+'%;width:'+((tb[2]-tb[0])*100)+'%;height:'+((tb[3]-tb[1])*100)+'%;-webkit-mask-image:url('+p.titleImg+');mask-image:url('+p.titleImg+')';
-    var bb=p.box.bubble;
-    $('bubble').style.cssText='position:absolute;left:'+(bb[0]*100)+'%;top:'+(bb[1]*100)+'%;width:'+((bb[2]-bb[0])*100)+'%;height:'+((bb[3]-bb[1])*100)+'%';
-  }
-
-  function charMotion(idx){
-    var box=$('charInner'); var bob=(CH.bob==null?9:CH.bob)*I, sway=(CH.sway==null?1.6:CH.sway)*I, d=(CH.duration||5)/SP;
-    var v=idx%3;
-    var frames = v===0
-      ? [{transform:'translateY(0) rotate(0)'},{transform:'translateY(-'+bob+'px) rotate('+sway+'deg)'},{transform:'translateY(0) rotate(0)'},{transform:'translateY('+(bob*.6)+'px) rotate(-'+sway+'deg)'},{transform:'translateY(0) rotate(0)'}]
-      : v===1
-      ? [{transform:'translateY(0) rotate(0) scale(1)'},{transform:'translateY(-'+(bob*.8)+'px) rotate('+(-sway*1.4)+'deg) scale(1.02)'},{transform:'translateY(0) rotate(0) scale(1)'}]
-      : [{transform:'translateY(0) rotate('+(-sway)+'deg)'},{transform:'translateY(-'+(bob*.7)+'px) rotate('+sway+'deg)'},{transform:'translateY(0) rotate('+(-sway)+'deg)'}];
-    box.getAnimations().forEach(function(a){a.cancel()});
-    box.animate(frames,{duration:d*1000,iterations:Infinity,easing:'ease-in-out'});
-  }
-
-  function renderLines(p){
-    var root2=$('lines'); root2.innerHTML=''; lineBoxes=[];
-    p.lines.forEach(function(segs,li){
-      var b=document.createElement('div'); b.className='lineBox';
-      segs.forEach(function(s){
-        var im=document.createElement('img'); im.src=s.s;
-        im.style.cssText='left:'+(s.x*100)+'%;top:'+(s.y*100)+'%;width:'+(s.w*100)+'%;height:'+(s.h*100)+'%';
-        b.appendChild(im);
+      d.style.fontSize=fs+'px';
+      var nm=document.createElement('span'); nm.className='nm'; nm.textContent=b.name;
+      nm.style.background=(CAST[b.who]||{}).color||'#8a2338';
+      var tx=document.createElement('span'); tx.className='tx';
+      b.text.split(/\s+/).filter(Boolean).forEach(function(w){
+        var sp=document.createElement('span'); sp.className='w'; sp.textContent=w; tx.appendChild(sp);
       });
-      root2.appendChild(b); lineBoxes.push(b);
+      d.appendChild(nm); d.appendChild(tx);
+      stage.appendChild(d);
     });
   }
 
   function go(i,autoplay){
     if(i<0||i>=PAGES.length) return;
-    var p=PAGES[i]; cur=i;
-    resetStory();
-    $('base').src=p.base; $('cardImg').src=p.card; $('titleImg').src=p.titleImg; $('bubble').src=p.bubble;
-    applyCard(p); renderLines(p);
-    marks=p.marks.slice(); bubbleAt=p.marks[p.marks.length-1]+(BU.atOffset||1.2);
-    charMotion(i);
-    document.querySelectorAll('.dot').forEach(function(d,k){d.className='dot'+(k===i?' now':'')});
-    audio.src=p.audio; audio.load();
-    setTimeout(function(){$('titleImg').classList.add('in'); $('sheen').classList.add('run');},80);
-    playing=false; setLabel('play');
-    if(autoplay) setTimeout(startStory,450);
-    document.title='حكاية إيمان — '+p.title;
-  }
-
-  function resetStory(){
-    lineBoxes.forEach(function(b){b.classList.remove('on')});
-    $('bubble').classList.remove('in'); $('sheen').classList.remove('run'); $('titleImg').classList.remove('in');
-    var s=$('sheenWrap'); if(s) s.classList.remove('run');
-  }
-
-  function revealLine(i){
-    var b=lineBoxes[i]; if(!b||b.classList.contains('on')) return;
-    b.classList.add('on');
-    var st=(K.stagger==null?.07:K.stagger)/SP;
-    b.querySelectorAll('img').forEach(function(im,k){
-      im.animate([{opacity:0,transform:'translateY('+(K.rise==null?16:K.rise)+'px) scale('+(K.scale==null?.92:K.scale)+') rotate('+((K.rotate==null?1.6:K.rotate)*(k%2?1:-1))+'deg)'},{opacity:1,transform:'none'}],
-        {duration:(K.duration==null?.55:K.duration)/SP*1000,delay:k*st*1000,fill:'forwards',easing:'cubic-bezier(.2,.8,.3,1)'});
+    try{audio.pause();audio.currentTime=0;}catch(e){}
+    clearTimeout(gapTimer); lineIdx=-1; _line=-1; playing=false; setLabel('play');
+    cur=i; var p=PAGES[i];
+    $('base').src=p.base;
+    ['g','b','d'].forEach(function(w){
+      var c=(p.chars||[]).filter(function(x){return x.who===w})[0];
+      var el=stage.querySelector('.chr[data-who="'+w+'"]');
+      el.src=c?c.img:''; el.style.display=c?'block':'none';
     });
-    if(CR.enabled!==false){
-      var tilt=(CR.tilt==null?4:CR.tilt)*I, bnc=(CR.bounce==null?10:CR.bounce)*I, d=(CR.duration==null?.8:CR.duration)/SP;
-      $('charBox').animate([{transform:'translateY(0) rotate(0)'},{transform:'translateY(-'+bnc+'px) rotate('+tilt+'deg)',offset:.35},{transform:'translateY(0) rotate('+(tilt*.3)+'deg)',offset:.7},{transform:'translateY(0) rotate(0)'}],{duration:d*1000,easing:'ease-out'});
+    buildBubbles(p);
+    document.querySelectorAll('.dot').forEach(function(d,k){d.className='dot'+(k===i?' now':'')});
+    document.querySelectorAll('.ep').forEach(function(d,k){
+      d.className='ep'+(k===i?' now':''); d.textContent=ar[k]||(k+1);
+    });
+    document.title='حكاية إيمان — '+p.title;
+    startCharMotion();
+    if(autoplay) setTimeout(startStory,420);
+  }
+
+  function setActive(who){
+    stage.querySelectorAll('.chr').forEach(function(el){el.classList.toggle('dim', el.dataset.who!==who)});
+    stage.querySelectorAll('.bub').forEach(function(b){
+      var p=PAGES[cur], on=p.bubbles[+b.dataset.i].who===who && (+b.dataset.i===lineIdx);
+      b.classList.toggle('on', on);
+    });
+  }
+
+  function showLine(k){
+    var p=PAGES[cur], o=p.order[k], b=p.bubbles[o.bub];
+    lineIdx=o.bub;
+    stage.querySelectorAll('.bub').forEach(function(el){
+      var on=(+el.dataset.i===o.bub);
+      el.classList.toggle('on',on);
+      if(on){
+        el.querySelectorAll('.tx .w').forEach(function(sp,wi){
+          sp.style.opacity=1;
+          sp.animate([{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],
+            {duration:360,delay:wi*60,easing:'cubic-bezier(.2,.8,.3,1)'});
+        });
+      }
+    });
+    setActive(o.who);
+  }
+
+  function playLine(k){
+    var p=PAGES[cur];
+    if(k<0||k>=p.order.length) return;
+    var o=p.order[k]; _line=k;
+    audio.src=o.audio; audio.load();
+    showLine(k); setMusic(MV.speech);
+    var pr=audio.play(); if(pr&&pr.catch)pr.catch(function(){});
+  }
+
+  audio.addEventListener('ended',function(){
+    var p=PAGES[cur];
+    if(!playing) return;
+    if(_line>=0 && _line+1<p.order.length){
+      setMusic(MV.gap,240);
+      clearTimeout(gapTimer);
+      gapTimer=setTimeout(function(){ if(playing) playLine(_line+1); },320);
+    } else {
+      playing=false; setLabel('play'); setMusic(MV.gap,600);
+      stage.querySelectorAll('.bub').forEach(function(b){b.classList.remove('on')});
+      if(cur<PAGES.length-1) setTimeout(function(){ go(cur+1,true); },900);
     }
-  }
-
-  function tick(){
-    var t=(playing&&audio.currentTime>0&&!audio.ended)?audio.currentTime:(performance.now()-t0)/1000;
-    for(var i=0;i<marks.length;i++) if(t>=marks[i]) revealLine(i);
-    if(t>=bubbleAt) $('bubble').classList.add('in');
-    if(!audio.ended) raf=requestAnimationFrame(tick);
-  }
-
-  function setLabel(s){
-    var short=window.innerWidth<560;
-    $('playLbl').textContent = s==='play' ? (short?'شغّل':'شغّل الحكاية') : 'إيقاف';
-    var ic=$('playBtn').querySelector('.tri,.pau');
-    if(ic) ic.className = s==='play'?'tri':'pau';
-  }
+  });
+  var _line=-1;
 
   function startStory(){
-    playing=true; setLabel('pause'); t0=performance.now();
-    var pr=audio.play(); if(pr&&pr.catch) pr.catch(function(){});
-    if(raf) cancelAnimationFrame(raf); tick();
-  }
-
-  function transition(cb){
-    var TR=E.transition||{}, w=$('wipe');
-    w.style.background=TR.color||'#fff6e0'; w.style.opacity=1;
-    var f=[{clipPath:'circle(0% at 50% 46%)',transform:'scale(1.06)'},{clipPath:'circle(80% at 50% 46%)',transform:'scale(1)'}];
-    w.animate(f,{duration:280,fill:'forwards',easing:'ease-in-out'});
-    setTimeout(function(){ if(cb)cb();
-      w.animate([{clipPath:'circle(80% at 50% 46%)',transform:'scale(1)'},{clipPath:'circle(0% at 50% 46%)',transform:'scale(1.06)'}],{duration:320,fill:'forwards',easing:'ease-in-out'});
-      setTimeout(function(){w.style.opacity=0},330);
-    },290);
+    var p=PAGES[cur];
+    playing=true; setLabel('pause'); musicStart();
+    if(_line>=0 && audio.currentTime>0 && !audio.ended && audio.src){ audio.play(); }
+    else { var k=(_line+1>=p.order.length)?0:_line+1; playLine(k); }
   }
 
   $('playBtn').onclick=function(){
-    if(!started){ started=true; transition(function(){startStory()}); }
-    else if(playing){ audio.pause(); playing=false; setLabel('play'); }
+    if(!started){ started=true; startStory(); }
+    else if(playing){ audio.pause(); playing=false; setLabel('play'); musicStop(); }
     else { startStory(); }
   };
   $('nextBtn').onclick=function(){ go(Math.min(cur+1,PAGES.length-1),true); };
   $('prevBtn').onclick=function(){ go(Math.max(cur-1,0),true); };
-  audio.addEventListener('ended',function(){
-    playing=false; setLabel('play');
-    if(cur<PAGES.length-1) setTimeout(function(){ go(cur+1,true); }, 900);
-  });
+
+  function setLabel(s){
+    var short=window.innerWidth<560;
+    $('playLbl').textContent = s==='play' ? (short?'شغّل':'شغّل الحكاية') : 'إيقاف';
+    var ic=$('playBtn').querySelector('.tri,.pau'); if(ic) ic.className = s==='play'?'tri':'pau';
+  }
+
+  /* ---------- حركة الشخصيات ---------- */
+  function startCharMotion(){
+    Object.keys(anims).forEach(function(k){anims[k].forEach(function(a){a.cancel()})});
+    anims={};
+    stage.querySelectorAll('.chr').forEach(function(el,i){
+      if(!motionOn) return;
+      var dur=4200+i*380;
+      anims['b'+i]=[el.animate([{transform:'scale(1) translateY(0)'},{transform:'scale(1.012) translateY(-3px)'},{transform:'scale(1) translateY(0)'}],
+        {duration:dur,iterations:Infinity,easing:'ease-in-out'})];
+      anims['t'+i]=[el.animate([{rotate:'0deg'},{rotate:'1.1deg'},{rotate:'-0.8deg'},{rotate:'0deg'}],
+        {duration:7000+i*500,iterations:Infinity,easing:'ease-in-out'})];
+    });
+  }
 
   var motionBtn=$('motionBtn');
   function applyMotion(){
     var short=window.innerWidth<560;
-    if(motionOn){ root.classList.remove('nomotion'); motionBtn.classList.remove('off'); motionBtn.textContent=short?'حركة':'إيقاف الحركة'; }
-    else { root.classList.add('nomotion'); motionBtn.classList.add('off'); motionBtn.textContent=short?'حركة':'تشغيل الحركة'; }
-    try{ document.getAnimations().forEach(function(a){a.paused=!motionOn}); }catch(e){}
+    motionBtn.classList.toggle('off',!motionOn);
+    motionBtn.textContent=short?'حركة':(motionOn?'إيقاف الحركة':'تشغيل الحركة');
+    if(!motionOn){ musicStop(); if(playing){audio.pause();playing=false;setLabel('play');} }
+    startCharMotion();
   }
   motionBtn.onclick=function(){ motionOn=!motionOn; applyMotion(); };
-  if(!motionOn) applyMotion();
 
-  buildFX();
+  /* ---------- المشاركة ---------- */
+  function toast(m){var t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(function(){t.classList.remove('show')},3200);}
+  function shareVideo(page){
+    var url=page?('assets/video/p'+PAGES[cur].n+'.mp4'):'assets/video/issue.mp4';
+    fetch(url,{method:'HEAD'}).then(function(r){
+      if(!r.ok) throw 0;
+      var abs=new URL(url,location.href).href;
+      if(navigator.canShare && navigator.canShare({url:abs})){
+        return navigator.share({title:'حكاية إيمان',text:'العدد الأول — '+PAGES[cur].title,url:abs});
+      }
+      window.open(abs,'_blank');
+    }).catch(function(){ toast('الفيديو لسه بيتجهّز — جرّب كمان شوية'); });
+  }
+  $('shareIssue').onclick=function(){ shareVideo(false); };
+  $('sharePage').onclick=function(){ shareVideo(true); };
+
+  /* ---------- بدء ---------- */
+  var ar=['١','٢','٣','٤','٥','٦'];
+  (function(){var e=$('episodes');PAGES.forEach(function(p,i){var d=document.createElement('div');d.className='ep'+(i===0?' now':'');d.textContent=ar[i];e.appendChild(d);});})();
+  (function(){var d=$('dots');PAGES.forEach(function(p,i){var b=document.createElement('button');b.className='dot'+(i===0?' now':'');b.setAttribute('aria-label','صفحة '+(i+1));b.onclick=function(){go(i,playing)};d.appendChild(b);});})();
+
   fit(); setTimeout(fit,150); setTimeout(fit,600);
   go(0,false);
-  setTimeout(function(){ var b=$('bumper'); if((E.bumper||{}).enabled!==false){ b.classList.add('go'); setTimeout(function(){b.classList.add('hide')},(E.bumper&&E.bumper.duration||4.5)*1000);} else b.classList.add('hide'); },100);
-
-  /* أوضاع المراجعة */
+  applyMotion();
   var m=/[?&]page=(\d+)/.exec(location.search);
   if(m) go(Math.min(PAGES.length-1,parseInt(m[1],10)-1),false);
-  if(/[?&]full/.test(location.search)){
-    $('bumper').classList.add('hide');
-    lineBoxes.forEach(function(b){b.classList.add('on')});
-    $('bubble').classList.add('in'); $('titleImg').classList.add('in');
-  }
-  var at=/[?&]at=([\d.]+)/.exec(location.search);
-  if(at) setTimeout(function(){ try{document.getAnimations().forEach(function(a){try{a.currentTime=parseFloat(at[1])*1000}catch(e){}})}catch(e){} },400);
+  var dq=/[?&]line=(\d+)/.exec(location.search);
+  if(dq){ showLine(parseInt(dq[1],10)); }
 })();
 </script>
 </body>

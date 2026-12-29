@@ -67,6 +67,17 @@ window.HIKAYA_EFFECTS = {
     color: '#fff6e0'
   },
 
+  /* ===== الماسكوت (الشماس) ===== */
+  mascot: {
+    enabled: true,          // لما توصل طبقات المصمم بيتفعّل الـrig تلقائيًا
+    mood: 'happy',          // مبتسم ضاحك مبسوط فرحان مرح — الوضع الافتراضي في كل صفحة
+    breath: { scale: 0.02, duration: 4 },      // تنفس مستمر
+    blink: { everyMin: 3, everyMax: 6, dur: 0.14 },  // رمش عشوائي
+    headTilt: 2.2,          // ميل الراس بالدرجات
+    talk: { enabled: true, sensitivity: 1.0, smooth: 0.55 }, // حركة البقّ مع مستوى الصوت
+    pointOnQuestion: true   // إيد بتشاور على السؤال لما يوصل دوره
+  },
+
   /* المقدمة */
   bumper: { enabled: true, duration: 5.0, chime: true },
 
