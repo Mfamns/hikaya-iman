@@ -1,0 +1,32 @@
+[
+ {
+  "n": 3,
+  "label": "العدد التالت",
+  "date": "2026-12-31",
+  "date_label": "٣١ ديسمبر ٢٠٢٦",
+  "topic": "ربنا بعت ابنه",
+  "pages": 6,
+  "path": "i3/",
+  "thumb": "assets/thumbs/i3.jpg"
+ },
+ {
+  "n": 2,
+  "label": "العدد التاني",
+  "date": "2026-12-30",
+  "date_label": "٣٠ ديسمبر ٢٠٢٦",
+  "topic": "ربنا خلق كل حاجة",
+  "pages": 6,
+  "path": "i2/",
+  "thumb": "assets/thumbs/i2.jpg"
+ },
+ {
+  "n": 1,
+  "label": "العدد الأول",
+  "date": "2026-12-29",
+  "date_label": "٢٩ ديسمبر ٢٠٢٦",
+  "topic": "علامة الصليب",
+  "pages": 6,
+  "path": "i1/",
+  "thumb": "assets/thumbs/i1.jpg"
+ }
+]

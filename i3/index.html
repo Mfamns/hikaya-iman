@@ -103,7 +103,7 @@
   </div>
 </div>
 
-<script src="pages3.js"></script>
+<script src="pages3.js?v=18"></script>
 <script>
 (function(){
   var PAGES=window.HIKAYA_PAGES2||[], $=function(id){return document.getElementById(id)};
@@ -282,7 +282,7 @@
   /* ---------- المشاركة ---------- */
   function toast(m){var t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(function(){t.classList.remove('show')},3200);}
   function shareVideo(page){
-    var url=page?('assets/video/p'+PAGES[cur].n+'.mp4'):'assets/video/issue.mp4';
+    var url=page?('../assets/video/p'+PAGES[cur].n+'.mp4'):'../assets/video/issue.mp4';
     fetch(url,{method:'HEAD'}).then(function(r){
       if(!r.ok) throw 0;
       var abs=new URL(url,location.href).href;
@@ -309,5 +309,102 @@
   if(dq){ showLine(parseInt(dq[1],10)); }
 })();
 </script>
+<!--HKNAV-->
+<style id="hknav-css">
+  #hkNav{display:flex;gap:6px;align-items:center;flex:none}
+  #hkNav button,#hkNav a{border:0;font-family:inherit;font-weight:700;cursor:pointer;border-radius:999px;
+    background:linear-gradient(180deg,#fff,#f7ecd8);color:#7a2b2f;font-size:14px;padding:11px 13px;min-height:44px;
+    box-shadow:0 4px 12px rgba(120,90,40,.18);display:flex;align-items:center;gap:6px}
+  #hkNav button:active,#hkNav a:active{transform:translateY(1px)}
+  #hkNav .ic{width:17px;height:17px;flex:none}
+  #hkNav a{text-decoration:none}
+  @media (max-width:560px){
+    #hkNav{gap:5px}
+    #hkNav button,#hkNav a{font-size:12.5px;padding:10px 9px;min-height:44px;gap:4px}
+    #hkNav .ic{width:15px;height:15px}
+    #logo{min-width:84px}
+    #epPill{font-size:10.5px;padding:5px 8px}
+  }
+  @media (max-width:560px){
+    #bar .btn{padding:13px 16px;font-size:15.5px;min-height:48px}
+    #playBtn{padding:14px 22px;font-size:17.5px;min-height:52px}
+    #prevBtn,#nextBtn{min-width:88px}
+  }
+  #hkSheet{position:fixed;inset:0;z-index:200;display:none;background:rgba(60,40,20,.48);
+    -webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+  #hkSheet.open{display:block}
+  #hkPanel{position:absolute;left:0;right:0;bottom:0;max-height:84vh;background:#fffaf0;border-radius:22px 22px 0 0;
+    box-shadow:0 -10px 40px rgba(80,50,20,.3);display:flex;flex-direction:column;overflow:hidden;
+    transform:translateY(100%);transition:transform .26s cubic-bezier(.2,.8,.3,1)}
+  #hkSheet.open #hkPanel{transform:translateY(0)}
+  #hkHead{flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 16px;border-bottom:1px solid #efe0c6}
+  #hkHead b{font-size:18px;color:#8a2338}
+  #hkClose{border:0;background:#f3e8d3;color:#7a2b2f;width:44px;height:44px;border-radius:50%;font-size:17px;font-weight:700;cursor:pointer;line-height:1}
+  #hkBody{overflow:auto;-webkit-overflow-scrolling:touch;padding:4px 10px 22px}
+  .hkRow{display:flex;align-items:center;gap:12px;width:100%;text-align:right;background:#fff;border:1px solid #f0e2c9;
+    border-radius:16px;padding:10px 12px;margin:8px 2px;min-height:62px;cursor:pointer;font-family:inherit;
+    -webkit-appearance:none;appearance:none}
+  .hkRow:active{background:#fdf3df}
+  .hkRow .t{flex:1;min-width:0}
+  .hkRow .t b{display:block;font-size:16px;color:#5b3a22;font-weight:700}
+  .hkRow .t span{display:block;font-size:13px;color:#96795a;margin-top:3px;line-height:1.35}
+  .hkRow img{width:58px;height:58px;border-radius:12px;object-fit:cover;background:#f3e8d3;flex:none}
+  .hkRow .num{width:36px;height:36px;border-radius:50%;background:#f3e8d3;color:#8a6a44;display:flex;
+    align-items:center;justify-content:center;font-weight:700;flex:none;font-size:15px}
+  .hkRow.cur{border-color:#d9a441;background:#fff8e8}
+  .hkEmpty{padding:26px 16px;text-align:center;color:#96795a;font-size:15px;line-height:1.6}
+</style>
+<div id="hkSheet" aria-hidden="true">
+  <div id="hkPanel" role="dialog" aria-modal="true" aria-labelledby="hkHeadTxt">
+    <div id="hkHead"><b id="hkHeadTxt">عناوين العدد</b><button id="hkClose" aria-label="قفل">✕</button></div>
+    <div id="hkBody"></div>
+  </div>
+</div>
+<script id="hknav-js">
+(function(){
+  var BASE=/\/i\d+\/$/.test(location.pathname)?'../':'';
+  var PAGES=window.HIKAYA_PAGES2||[];
+  var topbar=document.getElementById('topbar'), pill=document.getElementById('epPill');
+  if(!topbar) return;
+  var sheet=document.getElementById('hkSheet'), body=document.getElementById('hkBody');
+  var nav=document.createElement('div'); nav.id='hkNav';
+  var a=document.createElement('a');
+  a.href=BASE||'./'; a.setAttribute('aria-label','كل الأعداد');
+  a.innerHTML='<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4" y="4" width="7" height="7" rx="1.6"/><rect x="13" y="4" width="7" height="7" rx="1.6"/><rect x="4" y="13" width="7" height="7" rx="1.6"/><rect x="13" y="13" width="7" height="7" rx="1.6"/></svg>الأعداد';
+  var pg=document.createElement('button'); pg.type='button'; pg.id='hkPgBtn'; pg.setAttribute('aria-label','عناوين العدد');
+  pg.innerHTML='<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></svg>العناوين';
+  nav.appendChild(a); nav.appendChild(pg);
+  if(pill) topbar.insertBefore(nav,pill); else topbar.appendChild(nav);
+
+  var ARN='٠١٢٣٤٥٦٧٨٩';
+  function arNum(s){return String(s).replace(/[0-9]/g,function(d){return ARN[+d]})}
+  function closeSheet(){ sheet.classList.remove('open'); sheet.setAttribute('aria-hidden','true'); }
+  function openSheet(){
+    body.innerHTML='';
+    if(!PAGES.length){ body.innerHTML='<div class="hkEmpty">الصفحات لسه بتحمّل… جرّب تاني بعد لحظة.</div>'; }
+    var now=0, dots=document.querySelectorAll('.dot');
+    for(var k=0;k<dots.length;k++){ if(dots[k].classList.contains('now')) now=k; }
+    PAGES.forEach(function(p,i){
+      var r=document.createElement('button'); r.type='button';
+      r.className='hkRow'+(i===now?' cur':'');
+      var n=document.createElement('span'); n.className='num'; n.textContent=arNum(i+1);
+      var t=document.createElement('span'); t.className='t';
+      var b=document.createElement('b'); b.textContent=p.title||('صفحة '+arNum(i+1));
+      t.appendChild(b);
+      if(i===now){ var s2=document.createElement('span'); s2.textContent='إنت هنا'; t.appendChild(s2); }
+      r.appendChild(n); r.appendChild(t);
+      r.onclick=function(){ closeSheet(); var d=document.querySelectorAll('.dot')[i]; if(d) d.click(); };
+      body.appendChild(r);
+    });
+    sheet.classList.add('open'); sheet.setAttribute('aria-hidden','false');
+    body.scrollTop=0;
+  }
+  pg.onclick=openSheet;
+  document.getElementById('hkClose').onclick=closeSheet;
+  sheet.addEventListener('click',function(ev){ if(ev.target===sheet) closeSheet(); });
+  document.addEventListener('keydown',function(ev){ if(ev.key==='Escape') closeSheet(); });
+})();
+</script>
+<!--/HKNAV-->
 </body>
 </html>

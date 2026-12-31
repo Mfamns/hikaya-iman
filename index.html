@@ -3,310 +3,102 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>حكاية إيمان — العدد التالت</title>
+<meta name="theme-color" content="#FFF6E5">
+<title>حكاية إيمان — كل الأعداد</title>
+<meta name="description" content="حكاية إيمان — حكايات العقيدة الأرثوذكسية للأولاد، عدد جديد كل يوم.">
 <style>
-  :root{--gold:#d9a441;--ink:#7a2b2f;--k:1}
+  @font-face{font-family:"Baloo";src:url("assets/fonts/Baloo.ttf") format("truetype");font-weight:400 800;font-display:swap}
+  @font-face{font-family:"Tajawal";src:url("assets/fonts/Tajawal-Regular.ttf") format("truetype");font-weight:400;font-display:swap}
+  @font-face{font-family:"Tajawal";src:url("assets/fonts/Tajawal-Bold.ttf") format("truetype");font-weight:700;font-display:swap}
+  @font-face{font-family:"Tajawal";src:url("assets/fonts/Tajawal-ExtraBold.ttf") format("truetype");font-weight:800;font-display:swap}
+  :root{
+    --cream:#FFF6E5; --ink:#4A3520; --soft:#8B7355;
+    --sky:#5FC2EE; --sun:#FFC53D; --grass:#8FD96B; --peach:#FF9350;
+    --card:#FFFFFF; --edge:#FFE3B0;
+  }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  html,body{margin:0;height:100%;background:#efe6d6;overflow:hidden;
-    font-family:"SF Arabic","Geeza Pro","Noto Naskh Arabic",system-ui,-apple-system,sans-serif}
-  #app{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
-
-  #topbar{flex:none;width:100%;max-width:1100px;display:flex;align-items:center;justify-content:space-between;padding:8px 14px 0;height:84px}
-  #logoWrap{position:relative;height:64px;display:flex;align-items:center}
-  #logo{height:100%;width:auto;min-width:120px;display:block;filter:drop-shadow(0 6px 14px rgba(150,100,30,.22))}
-  #logoWrap.sheen::after{content:"";position:absolute;inset:-20% -30%;pointer-events:none;
-    background:linear-gradient(105deg,rgba(255,255,255,0) 42%,rgba(255,255,255,.85) 50%,rgba(255,255,255,0) 58%);
-    animation:logoSheen 4.5s ease-in-out infinite;mix-blend-mode:screen}
-  @keyframes logoSheen{0%,60%{opacity:0;transform:translateX(50%)}75%{opacity:1}100%{opacity:0;transform:translateX(-50%)}}
-  #epPill{font-weight:700;font-size:15px;color:#8a2338;background:rgba(255,255,255,.8);padding:9px 16px;border-radius:999px;
-    box-shadow:0 4px 12px rgba(120,90,40,.15)}
-
-  #wrap{flex:none;position:relative;width:1000px;height:1042px}
-  #stage{position:absolute;left:0;top:0;width:1000px;height:1042px;transform:scale(var(--k));transform-origin:top left;
-    border-radius:22px;overflow:hidden;box-shadow:0 20px 60px rgba(90,60,20,.26);background:#f7fbff}
-  #base{position:absolute;inset:0;width:100%;height:100%;z-index:5}
-  .chr{position:absolute;inset:0;width:100%;height:100%;z-index:8;will-change:transform;
-    transform-origin:50% 92%;transition:filter .35s,opacity .35s}
-  .chr.dim{filter:saturate(.82) brightness(.97);opacity:.88}
-
-  .bub{position:absolute;z-index:20;background:#fdf7e9;border:3px solid #e2b558;border-radius:18px;
-    display:flex;align-items:center;justify-content:center;text-align:center;padding:14px 16px;
-    color:var(--ink);font-weight:700;line-height:1.34;direction:rtl;
-    opacity:.52;transform:scale(.965);transition:opacity .32s,transform .32s,box-shadow .32s;will-change:transform}
-  .bub.on{opacity:1;transform:scale(1.035);box-shadow:0 12px 34px rgba(150,110,40,.3)}
-  .bub .nm{position:absolute;top:-15px;right:14px;font-size:17px;font-weight:700;color:#fff;
-    padding:5px 14px;border-radius:999px;box-shadow:0 3px 8px rgba(120,80,30,.25);white-space:nowrap}
-  .bub .tx{display:block}
-  .bub .w{display:inline-block;margin:0 .08em}
-
-  #vignette{position:absolute;inset:0;z-index:23;pointer-events:none;
-    background:radial-gradient(120% 90% at 50% 42%,rgba(255,255,255,0) 58%,rgba(120,80,20,.14) 100%)}
-  #wipe{position:absolute;inset:0;z-index:45;pointer-events:none;opacity:0;background:#fff6e0}
-  #toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%) translateY(20px);z-index:99;opacity:0;
-    background:#3c2a1a;color:#fff;font-size:14px;padding:10px 18px;border-radius:999px;transition:.28s;pointer-events:none}
-  #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-
-  #bar{flex:none;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;padding:6px 10px;max-width:1100px}
-  .btn{border:0;border-radius:999px;background:#fff;color:#5b3a22;font-family:inherit;font-weight:700;font-size:14px;
-    padding:10px 16px;box-shadow:0 4px 12px rgba(120,90,40,.18);cursor:pointer}
-  #playBtn{background:linear-gradient(180deg,#ffe6a8,#f0bd57);color:#5b3a22;display:flex;align-items:center;gap:7px;padding:11px 18px;font-size:16px}
-  .tri{width:0;height:0;border-top:7px solid transparent;border-bottom:7px solid transparent;border-right:11px solid #7a4a12}
-  .pau{width:11px;height:14px;border-right:4px solid #7a4a12;border-left:4px solid #7a4a12}
-  #dots{display:flex;gap:6px;align-items:center}
-  .dot{width:11px;height:11px;border-radius:50%;background:#e6d6b8;border:0;padding:0;cursor:pointer}
-  .dot.now{background:#c98a2a;transform:scale(1.15)}
-  #episodes{display:flex;gap:5px}
-  .ep{width:32px;height:32px;border-radius:9px;display:flex;align-items:center;justify-content:center;
-    font-size:13px;font-weight:700;color:#8a6a44;background:#f3e8d3;border:1.5px solid #e3d2b4}
-  .ep.now{background:linear-gradient(180deg,#ffe6a8,#f0bd57);color:#5b3a22;border-color:#d9a441}
-  .ep.soon{opacity:.55;font-size:10px}
-  #motionBtn.off{background:#efe3cc;color:#8a6a44}
-  @media (max-width:560px){
-    #topbar{height:70px;padding:6px 10px 0}
-    #logoWrap{height:64px}
-    #epPill{font-size:11px;padding:6px 10px}
-    #bar{gap:6px;padding:4px 6px}
-    .btn{padding:9px 11px;font-size:13px}
-    #playBtn{padding:10px 14px;font-size:15px}
-    .ep{width:28px;height:28px;font-size:12px}
-    .dot{width:10px;height:10px}
+  html,body{margin:0;padding:0}
+  body{
+    background:
+      radial-gradient(680px 380px at 108% -10%, rgba(95,194,238,.35), transparent 65%),
+      radial-gradient(620px 360px at -12% 8%, rgba(255,197,61,.40), transparent 65%),
+      radial-gradient(700px 420px at 50% 108%, rgba(143,217,107,.30), transparent 68%),
+      var(--cream);
+    color:var(--ink);
+    font-family:"Tajawal",-apple-system,"Segoe UI","Noto Naskh Arabic",sans-serif;
+    font-size:17px;line-height:1.7;min-height:100vh;
+    padding-bottom:calc(30px + env(safe-area-inset-bottom,0px));
+  }
+  .top{display:flex;align-items:center;gap:14px;padding:18px 18px 0;max-width:1000px;margin:0 auto}
+  .mark{width:74px;height:74px;border-radius:22px;flex:0 0 auto;object-fit:contain;background:#fff;
+    padding:5px;box-shadow:0 10px 24px rgba(180,140,60,.28),0 0 0 4px #FFE3B0}
+  .brand-txt h1{font-family:"Baloo","Tajawal",sans-serif;font-size:32px;line-height:1.15;margin:0;color:#E2681C;
+    text-shadow:0 2px 0 #FFE3B0}
+  .brand-txt p{margin:4px 0 0;font-size:14px;color:var(--soft);font-weight:700}
+  main{padding:0 18px;max-width:1000px;margin:0 auto}
+  .block{margin-top:26px}
+  .block-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+  .block-head h2{font-family:"Baloo","Tajawal",sans-serif;font-size:26px;color:#2F9BD1;margin:0;line-height:1.2}
+  .block-sub{font-size:14px;color:var(--soft);font-weight:700;background:#fff;border-radius:999px;padding:4px 14px;
+    box-shadow:0 4px 12px rgba(180,140,60,.16)}
+  .cards{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(min-width:760px){.cards{gap:20px}}
+  .card{position:relative;display:flex;flex-direction:column;text-decoration:none;color:inherit;background:var(--card);
+    border:3px solid var(--edge);border-radius:24px;overflow:hidden;
+    box-shadow:0 12px 26px rgba(180,140,60,.18);transition:transform .12s ease,box-shadow .12s ease}
+  .card:active{transform:scale(.975);box-shadow:0 6px 16px rgba(180,140,60,.22)}
+  .cv{position:relative;background:#FFF9EC}
+  .cv img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover}
+  .badge{position:absolute;top:10px;inset-inline-start:10px;z-index:2;font-family:"Baloo","Tajawal",sans-serif;
+    font-size:14px;font-weight:800;color:#7A3E00;background:linear-gradient(180deg,#FFD75E,#FFB020);
+    border-radius:999px;padding:4px 13px;box-shadow:0 4px 12px rgba(160,100,0,.28);border:2px solid #fff}
+  .bd{padding:12px 13px 15px;display:flex;flex-direction:column;gap:3px;flex:1}
+  .bd .top{display:flex;align-items:center;gap:8px;margin-bottom:7px}
+  .tag{font-family:"Baloo","Tajawal",sans-serif;font-size:13.5px;font-weight:800;border-radius:999px;
+    padding:3px 12px;white-space:nowrap;color:#fff;background:var(--sky)}
+  .card:nth-child(4n+2) .tag{background:var(--peach)}
+  .card:nth-child(4n+3) .tag{background:var(--grass)}
+  .card:nth-child(4n+4) .tag{background:#B98BE8}
+  .pages{font-size:12.5px;color:var(--soft);font-weight:700;white-space:nowrap}
+  .bd h3{font-family:"Baloo","Tajawal",sans-serif;font-size:19px;font-weight:800;color:#4A3520;margin:0 0 2px;line-height:1.4}
+  .bd .meta{margin:0;font-size:14px;color:var(--soft);font-weight:700}
+  .go{margin-top:10px;font-family:"Baloo","Tajawal",sans-serif;font-size:15px;color:#E2681C;font-weight:800}
+  footer{max-width:1000px;margin:28px auto 0;padding:0 18px;font-size:13px;color:#A08A6D;text-align:center;font-weight:700}
+  footer a{color:#E2681C;text-decoration:none}
+  @media (max-width:420px){
+    .brand-txt h1{font-size:27px}
+    .mark{width:62px;height:62px;border-radius:18px}
+    .bd h3{font-size:17px}
+    .tag{font-size:12.5px;padding:3px 10px}
+    .cards{gap:12px}
   }
 </style>
 </head>
 <body>
-<div id="toast"></div>
-<audio id="bgm" loop preload="auto" src="assets/music/loop.m4a"></audio>
-<div id="app">
-  <div id="topbar">
-    <div id="logoWrap" class="sheen"><img id="logo" src="assets/logo.png" alt="حكاية إيمان"></div>
-    <div id="epPill">العدد التالت</div>
-  </div>
-
-  <div id="wrap"><div id="stage">
-    <img id="base" src="" alt="">
-    <img class="chr" data-who="g" src="" alt="">
-    <img class="chr" data-who="b" src="" alt="">
-    <img class="chr" data-who="d" src="" alt="">
-    <div id="vignette"></div>
-    <div id="wipe"></div>
-  </div></div>
-
-  <div id="bar">
-    <button class="btn" id="prevBtn">السابق</button>
-    <button id="playBtn" class="btn"><span class="tri"></span><span id="playLbl">شغّل</span></button>
-    <button class="btn" id="nextBtn">التالي</button>
-    <div id="dots"></div>
-    <div id="episodes"></div>
-    <button class="btn" id="motionBtn">الحركة</button>
-    <button class="btn" id="shareIssue">شارك العدد</button>
-    <button class="btn" id="sharePage">شارك الصفحة</button>
+<div class="top">
+  <img class="mark" src="assets/logo.png" alt="حكاية إيمان">
+  <div class="brand-txt">
+    <h1>حكاية إيمان</h1>
+    <p>حكايات العقيدة للأولاد · عدد جديد كل يوم</p>
   </div>
 </div>
-
-<script src="pages2.js?v=16"></script>
+<main>
+  <section class="block">
+    <div class="block-head"><h2>كل الأعداد</h2><span class="block-sub" id="cnt"></span></div>
+    <div class="cards">
+<a class="card" href="i3/"><div class="cv"><span class="badge">جديد</span><img src="assets/thumbs/i3.jpg" alt="العدد التالت" loading="eager"></div><div class="bd"><div class="top"><span class="tag">العدد التالت</span></div><h3>ربنا بعت ابنه</h3><p class="meta">٣١ ديسمبر ٢٠٢٦</p><span class="go">افتح العدد ←</span></div></a>
+<a class="card" href="i2/"><div class="cv"><img src="assets/thumbs/i2.jpg" alt="العدد التاني" loading="eager"></div><div class="bd"><div class="top"><span class="tag">العدد التاني</span></div><h3>ربنا خلق كل حاجة</h3><p class="meta">٣٠ ديسمبر ٢٠٢٦</p><span class="go">افتح العدد ←</span></div></a>
+<a class="card" href="i1/"><div class="cv"><img src="assets/thumbs/i1.jpg" alt="العدد الأول" loading="eager"></div><div class="bd"><div class="top"><span class="tag">العدد الأول</span></div><h3>علامة الصليب</h3><p class="meta">٢٩ ديسمبر ٢٠٢٦</p><span class="go">افتح العدد ←</span></div></a>
+    </div>
+  </section>
+</main>
+<footer>حكاية إيمان · آخر تحديث <span>٣١ ديسمبر ٢٠٢٦</span></footer>
 <script>
 (function(){
-  var PAGES=window.HIKAYA_PAGES2||[], $=function(id){return document.getElementById(id)};
-  var stage=$('stage'), root=document.documentElement;
-  var CAST={g:{name:'مارينا',color:'#c9638f'},b:{name:'كيرلس',color:'#3f74c0'},d:{name:'الشماس بيشوي',color:'#a97b3a'}};
-  var cur=0, playing=false, started=false, motionOn=true, lineIdx=-1, gapTimer=null, musicOn=true;
-  var audio=new Audio(); audio.preload='auto';
-  var bgm=$('bgm'), MV={speech:0.10,gap:0.26}, mv={f:0,t:0,t0:0,d:0,raf:null};
-  var anims={};
-
-  function fit(){
-    var pad=window.innerWidth<560?8:20;
-    var barH=$('bar').offsetHeight+8, topH=$('topbar').offsetHeight;
-    var k=Math.min((window.innerWidth-pad)/1000,(window.innerHeight-pad-barH-topH)/1042);
-    stage.style.setProperty('--k',k);
-    $('wrap').style.width=(1000*k)+'px'; $('wrap').style.height=(1042*k)+'px';
-  }
-  window.addEventListener('resize',fit);
-
-  function mvStep(){
-    var k=mv.d?Math.min(1,(performance.now()-mv.t0)/mv.d):1;
-    if(bgm) bgm.volume=Math.max(0,Math.min(1,mv.f+(mv.t-mv.f)*k));
-    if(k<1) mv.raf=requestAnimationFrame(mvStep); else mv.raf=null;
-  }
-  function setMusic(v,ms){
-    if(!bgm) return;
-    mv.f=bgm.volume; mv.t=Math.max(0,Math.min(1,v)); mv.t0=performance.now(); mv.d=(ms==null?420:ms);
-    if(!mv.raf) mv.raf=requestAnimationFrame(mvStep);
-  }
-  function musicStart(){ if(!bgm) return; bgm.volume=0; var p=bgm.play(); if(p&&p.catch)p.catch(function(){}); setMusic(MV.speech); }
-  function musicStop(){ if(bgm) bgm.pause(); }
-
-  /* ---------- بناء الصفحة ---------- */
-  function buildBubbles(p){
-    stage.querySelectorAll('.bub').forEach(function(b){b.remove()});
-    p.bubbles.forEach(function(b,i){
-      var d=document.createElement('div'); d.className='bub'; d.dataset.i=i;
-      var bx=b.box;
-      d.style.left=(bx[0]*100)+'%'; d.style.top=(bx[1]*100)+'%';
-      d.style.width=((bx[2]-bx[0])*100)+'%'; d.style.height=((bx[3]-bx[1])*100)+'%';
-      var bw=(bx[2]-bx[0])*1000, bh=(bx[3]-bx[1])*1042;
-      var fs=23;
-      while(fs>14){
-        var perLine=Math.max(6,Math.floor(bw/(fs*0.52)));
-        var nlines=Math.ceil(b.text.length/perLine);
-        if(nlines*fs*1.34<=bh-38) break;
-        fs-=1;
-      }
-      d.style.fontSize=fs+'px';
-      var nm=document.createElement('span'); nm.className='nm'; nm.textContent=b.name;
-      nm.style.background=(CAST[b.who]||{}).color||'#8a2338';
-      var tx=document.createElement('span'); tx.className='tx';
-      b.text.split(/\s+/).filter(Boolean).forEach(function(w){
-        var sp=document.createElement('span'); sp.className='w'; sp.textContent=w; tx.appendChild(sp);
-      });
-      d.appendChild(nm); d.appendChild(tx);
-      stage.appendChild(d);
-    });
-  }
-
-  function go(i,autoplay){
-    if(i<0||i>=PAGES.length) return;
-    try{audio.pause();audio.currentTime=0;}catch(e){}
-    clearTimeout(gapTimer); lineIdx=-1; _line=-1; playing=false; setLabel('play');
-    cur=i; var p=PAGES[i];
-    $('base').src=p.base;
-    ['g','b','d'].forEach(function(w){
-      var c=(p.chars||[]).filter(function(x){return x.who===w})[0];
-      var el=stage.querySelector('.chr[data-who="'+w+'"]');
-      el.src=c?c.img:''; el.style.display=c?'block':'none';
-    });
-    buildBubbles(p);
-    document.querySelectorAll('.dot').forEach(function(d,k){d.className='dot'+(k===i?' now':'')});
-    document.querySelectorAll('.ep').forEach(function(d,k){
-      d.className='ep'+(k===i?' now':''); d.textContent=ar[k]||(k+1);
-    });
-    document.title='حكاية إيمان — '+p.title;
-    startCharMotion();
-    if(autoplay) setTimeout(startStory,420);
-  }
-
-  function setActive(who){
-    stage.querySelectorAll('.chr').forEach(function(el){el.classList.toggle('dim', el.dataset.who!==who)});
-    stage.querySelectorAll('.bub').forEach(function(b){
-      var p=PAGES[cur], on=p.bubbles[+b.dataset.i].who===who && (+b.dataset.i===lineIdx);
-      b.classList.toggle('on', on);
-    });
-  }
-
-  function showLine(k){
-    var p=PAGES[cur], o=p.order[k], b=p.bubbles[o.bub];
-    lineIdx=o.bub;
-    stage.querySelectorAll('.bub').forEach(function(el){
-      var on=(+el.dataset.i===o.bub);
-      el.classList.toggle('on',on);
-      if(on){
-        el.querySelectorAll('.tx .w').forEach(function(sp,wi){
-          sp.style.opacity=1;
-          sp.animate([{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],
-            {duration:360,delay:wi*60,easing:'cubic-bezier(.2,.8,.3,1)'});
-        });
-      }
-    });
-    setActive(o.who);
-  }
-
-  function playLine(k){
-    var p=PAGES[cur];
-    if(k<0||k>=p.order.length) return;
-    var o=p.order[k]; _line=k;
-    audio.src=o.audio; audio.load();
-    showLine(k); setMusic(MV.speech);
-    var pr=audio.play(); if(pr&&pr.catch)pr.catch(function(){});
-  }
-
-  audio.addEventListener('ended',function(){
-    var p=PAGES[cur];
-    if(!playing) return;
-    if(_line>=0 && _line+1<p.order.length){
-      setMusic(MV.gap,240);
-      clearTimeout(gapTimer);
-      gapTimer=setTimeout(function(){ if(playing) playLine(_line+1); },320);
-    } else {
-      playing=false; setLabel('play'); setMusic(MV.gap,600);
-      stage.querySelectorAll('.bub').forEach(function(b){b.classList.remove('on')});
-      if(cur<PAGES.length-1) setTimeout(function(){ go(cur+1,true); },900);
-    }
-  });
-  var _line=-1;
-
-  function startStory(){
-    var p=PAGES[cur];
-    playing=true; setLabel('pause'); musicStart();
-    if(_line>=0 && audio.currentTime>0 && !audio.ended && audio.src){ audio.play(); }
-    else { var k=(_line+1>=p.order.length)?0:_line+1; playLine(k); }
-  }
-
-  $('playBtn').onclick=function(){
-    if(!started){ started=true; startStory(); }
-    else if(playing){ audio.pause(); playing=false; setLabel('play'); musicStop(); }
-    else { startStory(); }
-  };
-  $('nextBtn').onclick=function(){ go(Math.min(cur+1,PAGES.length-1),true); };
-  $('prevBtn').onclick=function(){ go(Math.max(cur-1,0),true); };
-
-  function setLabel(s){
-    var short=window.innerWidth<560;
-    $('playLbl').textContent = s==='play' ? (short?'شغّل':'شغّل الحكاية') : 'إيقاف';
-    var ic=$('playBtn').querySelector('.tri,.pau'); if(ic) ic.className = s==='play'?'tri':'pau';
-  }
-
-  /* ---------- حركة الشخصيات ---------- */
-  function startCharMotion(){
-    Object.keys(anims).forEach(function(k){anims[k].forEach(function(a){a.cancel()})});
-    anims={};
-    stage.querySelectorAll('.chr').forEach(function(el,i){
-      if(!motionOn) return;
-      var dur=4200+i*380;
-      anims['b'+i]=[el.animate([{transform:'scale(1) translateY(0)'},{transform:'scale(1.012) translateY(-3px)'},{transform:'scale(1) translateY(0)'}],
-        {duration:dur,iterations:Infinity,easing:'ease-in-out'})];
-      anims['t'+i]=[el.animate([{rotate:'0deg'},{rotate:'1.1deg'},{rotate:'-0.8deg'},{rotate:'0deg'}],
-        {duration:7000+i*500,iterations:Infinity,easing:'ease-in-out'})];
-    });
-  }
-
-  var motionBtn=$('motionBtn');
-  function applyMotion(){
-    var short=window.innerWidth<560;
-    motionBtn.classList.toggle('off',!motionOn);
-    motionBtn.textContent=short?'حركة':(motionOn?'إيقاف الحركة':'تشغيل الحركة');
-    if(!motionOn){ musicStop(); if(playing){audio.pause();playing=false;setLabel('play');} }
-    startCharMotion();
-  }
-  motionBtn.onclick=function(){ motionOn=!motionOn; applyMotion(); };
-
-  /* ---------- المشاركة ---------- */
-  function toast(m){var t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(function(){t.classList.remove('show')},3200);}
-  function shareVideo(page){
-    var url=page?('assets/video/p'+PAGES[cur].n+'.mp4'):'assets/video/issue.mp4';
-    fetch(url,{method:'HEAD'}).then(function(r){
-      if(!r.ok) throw 0;
-      var abs=new URL(url,location.href).href;
-      if(navigator.canShare && navigator.canShare({url:abs})){
-        return navigator.share({title:'حكاية إيمان',text:'العدد الأول — '+PAGES[cur].title,url:abs});
-      }
-      window.open(abs,'_blank');
-    }).catch(function(){ toast('الفيديو لسه بيتجهّز — جرّب كمان شوية'); });
-  }
-  $('shareIssue').onclick=function(){ shareVideo(false); };
-  $('sharePage').onclick=function(){ shareVideo(true); };
-
-  /* ---------- بدء ---------- */
-  var ar=['١','٢','٣','٤','٥','٦'];
-  (function(){var e=$('episodes');PAGES.forEach(function(p,i){var d=document.createElement('div');d.className='ep'+(i===0?' now':'');d.textContent=ar[i];e.appendChild(d);});})();
-  (function(){var d=$('dots');PAGES.forEach(function(p,i){var b=document.createElement('button');b.className='dot'+(i===0?' now':'');b.setAttribute('aria-label','صفحة '+(i+1));b.onclick=function(){go(i,playing)};d.appendChild(b);});})();
-
-  fit(); setTimeout(fit,150); setTimeout(fit,600);
-  go(0,false);
-  applyMotion();
-  var m=/[?&]page=(\d+)/.exec(location.search);
-  if(m) go(Math.min(PAGES.length-1,parseInt(m[1],10)-1),false);
-  var dq=/[?&]line=(\d+)/.exec(location.search);
-  if(dq){ showLine(parseInt(dq[1],10)); }
+  var AR='٠١٢٣٤٥٦٧٨٩';
+  function arNum(s){return String(s).replace(/[0-9]/g,function(d){return AR[+d]})}
+  var n=document.querySelectorAll('.cards .card').length;
+  document.getElementById('cnt').textContent=arNum(n)+(n===1?' عدد':' أعداد');
 })();
 </script>
 </body>
