@@ -403,6 +403,7 @@
   document.getElementById('hkClose').onclick=closeSheet;
   sheet.addEventListener('click',function(ev){ if(ev.target===sheet) closeSheet(); });
   document.addEventListener('keydown',function(ev){ if(ev.key==='Escape') closeSheet(); });
+  if(/[?&]toc=1/.test(location.search)) setTimeout(openSheet,600);
 })();
 </script>
 <!--/HKNAV--></body>
