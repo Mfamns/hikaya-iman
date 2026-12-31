@@ -103,7 +103,7 @@
   </div>
 </div>
 
-<script src="pages2.js?v=11"></script>
+<script src="pages2.js?v=14"></script>
 <script>
 (function(){
   var PAGES=window.HIKAYA_PAGES2||[], $=function(id){return document.getElementById(id)};
@@ -149,7 +149,7 @@
       while(fs>14){
         var perLine=Math.max(6,Math.floor(bw/(fs*0.52)));
         var nlines=Math.ceil(b.text.length/perLine);
-        if(nlines*fs*1.34<=bh-24) break;
+        if(nlines*fs*1.34<=bh-38) break;
         fs-=1;
       }
       d.style.fontSize=fs+'px';
